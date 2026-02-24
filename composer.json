@@ -1,7 +1,6 @@
 {
     "name": "alexasomba/lenco-php",
     "description": "PHP SDK for Lenco API - Payments, Transfers, Collections",
-    "version": "2.0.0",
     "type": "library",
     "license": "MIT",
     "authors": [
