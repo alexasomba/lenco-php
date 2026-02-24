@@ -26,15 +26,13 @@ class HttpClient
     ];
 
     private readonly GuzzleClient $client;
-    private readonly int $maxRetries;
-    private readonly bool $debug;
 
     public function __construct(
         string $apiKey,
         string $environment = 'production',
         int $timeout = 30,
-        int $maxRetries = 3,
-        bool $debug = false,
+        private readonly int $maxRetries = 3,
+        private readonly bool $debug = false,
     ) {
         $baseUrl = self::BASE_URLS[$environment] ?? self::BASE_URLS['production'];
 
@@ -45,12 +43,9 @@ class HttpClient
                 'Authorization' => "Bearer {$apiKey}",
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
-                'User-Agent' => 'lenco-php/2.0.0',
+                'User-Agent' => 'lenco-php-sdk',
             ],
         ]);
-
-        $this->maxRetries = $maxRetries;
-        $this->debug = $debug;
     }
 
     private function log(string $message, mixed $data = null): void
